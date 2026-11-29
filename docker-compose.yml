@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    depends_on:
+      - fastapi
+    environment:
+      - API_URL=http://fastapi:8000/api/v1/predict-batch
+
+  fastapi:
+    image: python:3.10-slim
+    command: python -c "import time; time.sleep(3600)"
+    ports:
+      - "8000:8000"
