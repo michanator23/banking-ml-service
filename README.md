@@ -12,15 +12,28 @@
    cd banking-ml-service
    ```
 
-2. Запустите проект одной командой:
+2. Создайте файл переменных окружения из шаблона:
    ```bash
-   docker compose up --build
+   cp .env.example .env
    ```
 
-3. Откройте интерфейс в браузере:
+3. Запустите проект одной командой:
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. Откройте интерфейс в браузере:
    👉 [http://localhost:8501](http://localhost:8501)
 
-4. Загрузите CSV-файл с данными клиентов и получите прогноз.
+5. Загрузите CSV-файл с данными клиентов и получите прогноз.
+
+## 🔄 Переключение на реальный бэкенд (после готовности FastAPI)
+1. В файле `.env` поменяйте `DEMO_MODE=false`.
+2. В `docker-compose.yml` замените `condition: service_started` на `condition: service_healthy`.
+3. Перезапустите сборку:
+   ```bash
+   docker compose up -d --build
+   ```
 
 ## 🛠 Технологии
 * **ML:** Python, CatBoost, SHAP, Pandas, Scikit-learn
@@ -30,8 +43,10 @@
 
 ## 📂 Структура проекта
 * `app.py` — Интерфейс на Streamlit (фронтенд).
-* `docker-compose.yml` — Оркестрация контейнеров.
-* `Dockerfile` — Инструкция сборки контейнера для фронтенда.
+* `Dockerfile` — Multi-stage сборка контейнера для фронтенда.
+* `docker-compose.yml` — Оркестрация контейнеров и сети.
+* `.dockerignore` — Исключение лишних файлов из контекста сборки Docker.
+* `.env.example` — Шаблон переменных окружения.
 * `requirements.txt` — Python-зависимости для фронтенда.
 * *(Папка `backend/` будет добавлена после завершения работы над API)*
 
