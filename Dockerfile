@@ -3,7 +3,7 @@
 # ==========================================
 # Stage 1: Builder (Сборка зависимостей)
 # ==========================================
-FROM python:3.10-slim AS builder
+FROM python:3.12-slim AS builder
 
 WORKDIR /build
 
@@ -20,7 +20,7 @@ RUN pip install --upgrade pip && \
 # ==========================================
 # Stage 2: Runtime (Боевой минимальный образ)
 # ==========================================
-FROM python:3.10-slim AS runtime
+FROM python:3.12-slim AS runtime
 
 LABEL org.opencontainers.image.title="Bank Churn ML Frontend" \
       org.opencontainers.image.description="Streamlit UI for Bank Churn Prediction"
