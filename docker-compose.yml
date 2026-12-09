@@ -6,8 +6,9 @@ services:
     container_name: bank-churn-frontend
     ports:
       - "8501:8501"
-    env_file:
-      - .env
+    environment:
+      - API_URL=${API_URL:-http://fastapi:8000/api/v1/predict-batch}
+      - DEMO_MODE=${DEMO_MODE:-false}
     depends_on:
       fastapi:
         condition: service_healthy
