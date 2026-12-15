@@ -1,59 +1,38 @@
 # Bank Churn ML Service 🏦
 
-Сервис для предсказания оттока клиентов банка. Проект состоит из ML-модели (CatBoost), REST API (FastAPI) и веб-интерфейса (Streamlit), упакованных в Docker.
+Сервис для прогнозирования оттока банковских клиентов и анализа факторов риска. Включает обученную модель градиентного бустинга с интерпретацией через SHAP, REST API и веб-интерфейс для пакетной проверки клиентской базы.
 
-## 🚀 Как запустить проект
+## Архитектура и стек
 
-Убедитесь, что у вас установлены **Docker** и **Docker Compose**.
+* **ML и аналитика:** Python, CatBoost, SHAP, Pandas, Scikit-learn
+* **Серверная часть:** FastAPI, Uvicorn
+* **Веб-интерфейс:** Streamlit
+* **Контейнеризация:** Docker, Docker Compose
 
-1. Клонируйте репозиторий:
+## Быстрый старт
+
+Для запуска понадобятся установленные **Docker** и **Docker Compose**.
+
+1. Склонируйте проект и перейдите в его директорию:
    ```bash
-   git clone https://github.com/michanator23/banking-ml-service.git
+   git clone https://github.com
    cd banking-ml-service
    ```
 
-2. Создайте файл переменных окружения из шаблона:
-   ```bash
-   cp .env .env
-   ```
-
-3. Запустите проект одной командой:
+2. Соберите образы и поднимите контейнеры в фоновом режиме:
    ```bash
    docker compose up -d --build
    ```
 
-4. Откройте интерфейс в браузере:
-   👉 [http://localhost:8501](http://localhost:8501)
+3. Откройте веб-приложение в браузере по адресу `http://localhost:8501` (документация API доступна на `http://localhost:8000/docs`).
 
-5. Загрузите CSV-файл с данными клиентов и получите прогноз.
+4. Загрузите CSV-таблицу с анкетами клиентов, чтобы получить вероятности ухода, фильтрацию по уровню риска и разбор ключевых причин для каждого клиента.
 
-## 🔄 Переключение на реальный бэкенд (после готовности FastAPI)
-1. В файле `.env` поменяйте `DEMO_MODE=false`.
-2. В `docker-compose.yml` замените `condition: service_started` на `condition: service_healthy`.
-3. Перезапустите сборку:
-   ```bash
-   docker compose up -d --build
-   ```
+## Состав репозитория
 
-## 🛠 Технологии
-* **ML:** Python, CatBoost, SHAP, Pandas, Scikit-learn
-* **Backend:** FastAPI, Uvicorn
-* **Frontend:** Streamlit
-* **Инфраструктура:** Docker, Docker Compose
+* **Веб-интерфейс:** `app.py`, `Dockerfile`, `requirements.txt`
+* **API-сервис:** `main.py`, `backend.dockerfile`, `requirements.backend.txt`
+* **ML-пайплайн:** скрипты подготовки данных, обучения и интерпретации модели (`Cleaning_Data.py`, `Train.py`, `Explain.py`), очищенный датасет и сохраненные веса модели
+* **Оркестрация:** `docker-compose.yml` и `.dockerignore`
 
-## 📂 Структура проекта
-* `app.py` — Интерфейс на Streamlit (фронтенд).
-* `Dockerfile` — Multi-stage сборка контейнера для фронтенда.
-* `docker-compose.yml` — Оркестрация контейнеров и сети.
-* `.dockerignore` — Исключение лишних файлов из контекста сборки Docker.
-* `.env.example` — Шаблон переменных окружения.
-* `requirements.txt` — Python-зависимости для фронтенда.
-* *(Папка `backend/` будет добавлена после завершения работы над API)*
-
-## ⚠️ Статус проекта
-* ✅ Фронтенд (Streamlit + Docker) — готов.
-* 🔄 Бэкенд (FastAPI) — в разработке.
-* 🔄 ML-модель (CatBoost) — в разработке.
-
----
-*Проект разработан в рамках хакатона.*
+*Проект создан в рамках хакатона.*
